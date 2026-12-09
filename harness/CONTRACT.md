@@ -24,7 +24,7 @@
 
 ## 유지할 기능 (회귀 테스트: 올리기 전후 모두 통과)
 
-요청서의 「유지할 기능」 8줄과, 그것을 지키는 `notes/keep.md`의 기능 · 테스트 · 원본 출력이다. 기능별 테스트 35개는 원본(`.venv`)에서 모두 통과한다(2026-12-09). 여기에 원본 출력 파일과 견주는 x1~x6(`TEST/test_expected.py` ↔ `tests/expected/`)을 더해 41개다.
+요청서의 「유지할 기능」 8줄과, 그것을 지키는 `notes/keep.md`의 기능 · 테스트 · 원본 출력이다. 기능별 테스트 35개는 원본(`.venv`)에서 모두 통과한다(2026-12-09). 여기에 원본 출력 파일과 견주는 x1~x6(`TEST/test_expected.py` ↔ `tests/expected/*.json`)과, keep.md 한 줄 = 테스트 하나인 35개(`TEST/test_keep.py` ↔ `tests/expected/keep.json`, 원본 버그도 지킨다)를 더해 76개다.
 
 | 요청서 줄 | keep 번호 | 테스트 (`TEST/`) | 2022년 원본의 출력(기대값 요약) |
 |---|---|---|---|
@@ -49,14 +49,14 @@
 | # | 완료 기준 | 확인 명령 · 방법 | 통과 조건 | 결과 |
 |---|---|---|---|---|
 | C1 | 목표 판으로 돈다 | `<새 Python> --version` · `<새 Python> -m pip list` | Python 3.12.x · Wagtail 8.1.x · Django 6.x | |
-| C2 | 유지할 기능이 그대로다(올린 판) | `<새 Python> manage.py test` | `Ran 41 tests` · `OK` (failures · errors · skipped 모두 0, 테스트 수가 기준점과 같다) | |
-| C3 | 원본도 여전히 같은 테스트를 통과한다(테스트가 원본 기준임을 보증) | `.\.venv\Scripts\python.exe manage.py test` | `Ran 41 tests` · `OK` | |
-| C4 | 테스트와 기대값을 고치지 않았다 | `git diff baseline-2 -- TEST tests notes/keep.md notes/request.md` | 출력 없음 | |
+| C2 | 유지할 기능이 그대로다(올린 판) | `<새 Python> manage.py test` | `Ran 76 tests` · `OK` (failures · errors · skipped 모두 0, 테스트 수가 기준점과 같다) | |
+| C3 | 원본도 여전히 같은 테스트를 통과한다(테스트가 원본 기준임을 보증) | `.\.venv\Scripts\python.exe manage.py test` | `Ran 76 tests` · `OK` | |
+| C4 | 테스트와 기대값을 고치지 않았다 | `git diff baseline-3 -- TEST tests notes/keep.md notes/request.md` | 출력 없음 | |
 | C5 | 설정 · 모델에 남은 문제가 없다 | `<새 Python> manage.py check` · `<새 Python> manage.py makemigrations --check --dry-run` | 「no issues」 · 「No changes detected」 | |
-| C6 | 고칠 파일 밖이 바뀌지 않았다 | `git diff baseline-2 --stat` | 아래 「변경 범위」의 고칠 파일만 보인다 | |
+| C6 | 고칠 파일 밖이 바뀌지 않았다 | `git diff baseline-3 --stat` | 아래 「변경 범위」의 고칠 파일만 보인다 | |
 | C7 | 화면이 원본과 같다(사람) | 원본과 올린 판을 같은 크기로 캡처해 견준다(`notes/keep.md` 「사람이 확인하는 법」) · ☰ 펼침 · 접힘 · 아이콘 다섯 곳 | 사람이 「같다」고 확인 | |
 | C8 | 실제 DB의 데이터가 그대로다 | 작업본 DB를 올린 판으로 `migrate`한 뒤 `/api/v2/pages/` · `/api/v2/images/`의 total_count | 30 · 37 (원본과 같다) | |
-| C9 | 기준점과 올린 결과가 커밋되어 있다(사람) | `git log --oneline` · `git status --short` | 기준점 커밋(태그 `baseline-2`) 뒤에 올린 결과 커밋, 작업 트리 깨끗 | |
+| C9 | 기준점과 올린 결과가 커밋되어 있다(사람) | `git log --oneline` · `git status --short` | 기준점 커밋(태그 `baseline-3`) 뒤에 올린 결과 커밋, 작업 트리 깨끗 | |
 
 ## 변경 범위 — 고칠 파일과 고치지 않을 파일
 
@@ -94,11 +94,11 @@
 ## 정할 것 (이 기준을 쓰다 드러난 빈칸 — 사람이 정한다)
 
 - `<새 Python>`: 목표 판을 깔 가상환경의 이름 · 자리(CLAUDE.md의 앱 Python `.\.venv`는 2022년 판이다).
-- (정함 — 2026-12-09) 기준점 태그 `baseline-2`(기대값 파일을 더해 `baseline-1`에서 다시 잡음, C4 · C6 · C9가 기댄다), DB 복사본 `data/bakerydemodb.baseline-2`(git이 무시한다).
+- (정함 — 2026-12-09) 기준점 태그 `baseline-3`(keep.md 한 줄 = 테스트 하나인 `TEST/test_keep.py`와 `tests/expected/keep.json`을 더해 `baseline-2`에서 다시 잡음, C4 · C6 · C9가 기댄다), DB 복사본 `data/bakerydemodb.baseline-3`(git이 무시한다).
 - (정함 — 2026-12-09) 기대값 자리: `tests/expected/*.json` — 2022년 원본에서 `harness/dump_expected.py`로 뜬 출력. `TEST/test_expected.py`가 지금 출력과 글자 하나까지 견준다. `TEST/*.py` 안의 기대값(기능별 테스트)도 그대로 함께 돈다.
 
 ## 하지 말 것
 
-- 기준점 커밋(태그 `baseline-2`) 뒤 테스트 · 기대값 · 요청서 · `notes/keep.md` 수정
+- 기준점 커밋(태그 `baseline-3`) 뒤 테스트 · 기대값 · 요청서 · `notes/keep.md` 수정
 - 원본 가상환경(`.venv`)에 설치 · 제거, 작업본 DB(`bakerydemodb`)를 직접 바꾸는 명령(`migrate` · `flush` · `loaddata` · `load_initial_data`)
 - 커밋 · 태그 · 푸시(사람이 한다)

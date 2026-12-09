@@ -1,12 +1,24 @@
-# 문제 기록 (초안) — Wagtail 8.1 · Django 6 · Python 3.12로 올리기
+# 문제 기록 — Wagtail 8.1 · Django 6 · Python 3.12로 올리기
 
-작성: 2026-12-09. **초안이다. 무엇을 올릴지는 사람이 고른다.** 코드는 고치지 않고 `notes/gap.md` · `notes/keep.md`를 묶었다.
+작성: 2026-12-09. 코드는 고치지 않고 `notes/gap.md` · `notes/keep.md`를 묶었다. **사람이 고른 결과는 바로 아래 「고른 문제」 절이다(2026-12-09).**
 
 - 올린 기준: ① 올리기를 막는 줄(설치 · 서버 기동 · 테스트 DB 생성이 안 됨), ② `notes/keep.md`의 기능을 깨뜨릴 수 있는 줄. 둘 다 아니면 「올리지 않은 줄」로 뺐다.
 - 근거의 `B#`는 `notes/gap.md` 1절의 번호, 「gap 2절」은 깨질 수 있는 기능 표의 줄이다. 기능 번호(F# · A#)는 `notes/keep.md`.
 - `notes/request.md`의 「유지할 기능」 8줄은 모두 `notes/keep.md`에 대응된다(keep.md 10절). 아래 표의 「요청서」 칸은 그 문제가 요청서의 어느 줄을 깨뜨릴 수 있는지다.
 - 「추측」 = 판별 사실(몇 판에서 바뀌었나)을 릴리스 노트로 확인하지 않은 것. `/analyze-cause`에서 확인한다.
 - 확인 방법의 명령은 `bakerydemo` 폴더에서 친다. `<새 Python>`은 목표 판을 깐 새 가상환경의 Python(예: `.\.venv-target\Scripts\python.exe`)이다.
+
+## 고른 문제 (사람이 정함 — 2026-12-09, 추천안대로)
+
+| 구분 | 문제 | 다루는 법 |
+|---|---|---|
+| **이번에 푼다 — 막는 것** | P1 · P2 · P3 · P4 · P5 · P6 · P7 · P8 | 하나라도 남으면 목표 판에서 서버 · 테스트 DB가 서지 않는다. CLAUDE.md 「공통 규칙」대로 목표 판으로 **한 번에** 함께 푼다 |
+| **이번에 푼다 — 감시** | P9 · P10 · P11 · P12 | 따로 고칠 거리를 미리 만들지 않는다. 올린 뒤 테스트(기능별 + 원본 비교 x1~x6)가 실패하면 그때 원인을 본다 |
+| **이번엔 뺀다** | P13 | 판 올리기만으로는 깨지지 않는다. 프런트 JS를 바꾸면 유지 필수인 ☰ 메뉴가 깨질 위험만 생기므로 섞지 않는다. 따로 다룰지는 나중에 사람이 정한다 → 「올리지 않은 줄」 |
+| 그대로 뺀 줄 | 「올리지 않은 줄」의 6줄(B12 · B13 · F11 등) | 바꾸지 않는다. F11은 테스트 F11 · x3이 지킨다 |
+
+- 묶음 A · B · C는 위 「이번에 푼다」 안에서 함께 푼다. 묶음 D 중 P5(아이콘 패키지 대체)는 이번에 풀고, P13은 뺀다.
+- 원인 분석 · 고치기는 이 고른 문제(P1~P12)를 한 단위로 한다 — 분석 메모 `notes/analysis-P1-P12.md`, 리뷰 `notes/review-P1-P12.md`.
 
 ## 한눈에
 
@@ -24,7 +36,7 @@
 | P10 | API 응답 모양 · 기본값이 Wagtail 쪽 사정으로 바뀔 수 있다 | 기능 | A1~A9 | 외부 연동 API | P1 |
 | P11 | 문의 폼 화면 · 메일 형식이 바뀔 수 있다 | 기능 | F22~F24 | 문의 | P1 |
 | P12 | 블로그 날짜 형식과 태그 경로가 바뀔 수 있다 | 기능 | F12~F15 | 블로그 | P1 |
-| P13 | ☰ 메뉴 접기가 jQuery 1.12 · bootstrap.js 3.3.7에 기댄다 | 기능(프런트 단계) | F4 · 사람이 확인 | 메뉴(☰) | P5 |
+| P13 | ~~☰ 메뉴 접기가 jQuery 1.12 · bootstrap.js 3.3.7에 기댄다~~ **이번엔 뺌** | 기능(프런트 단계) | F4 · 사람이 확인 | 메뉴(☰) | P5 |
 
 종류: **막음** = 이것이 남아 있으면 설치 · 기동 · 테스트가 안 된다. **기능** = 돌기는 하지만 체크리스트의 기능이 달라질 수 있다.
 
@@ -116,7 +128,7 @@
 - **근거:** gap 2절 「빵 · 매장 · 갤러리 · 소개 본문」 · 「데이터가 그대로」. `StreamField(...)`: `base/models.py:124,174,306,350` · `blog/models.py:70` · `breads/models.py:101` · `locations/models.py:142`, 블록 `base/blocks.py:3`. 새 판에서 StreamField 저장 방식(`use_json_field`)이 바뀌어 새 마이그레이션이 생긴다(추측). `migrate`가 작업본 DB(`bakerydemodb`)를 바꾼다.
 - **완료 상태:** 새 판에서 `makemigrations --check`가 바뀐 것 없음을 알리고, `migrate`한 작업본 DB에서 본문(빵 상세 설명 · 매장 설명 · 블로그 본문 · 소개 · 갤러리)이 원본처럼 보인다. 페이지 30 · 그림 37이 그대로다.
 - **내가 해 볼 확인:**
-  1. 작업본 DB를 먼저 복사해 둔다(`bakerydemodb` → `data/bakerydemodb.baseline-2` — 기준점 태그 `baseline-2`와 짝. `data/`는 git이 무시한다).
+  1. 작업본 DB를 먼저 복사해 둔다(`bakerydemodb` → `data/bakerydemodb.baseline-3` — 기준점 태그 `baseline-3`과 짝. `data/`는 git이 무시한다).
   2. `<새 Python> manage.py makemigrations --check --dry-run` → `No changes detected`.
   3. `<새 Python> manage.py migrate` 뒤 `<새 Python> manage.py runserver 8040` → `/breads/bagel/` · `/locations/akranes/` · `/blog/wild-yeast/` · `/about/` 본문이 원본과 같다.
   4. `<새 Python> manage.py test TEST` → F5~F10 · F12~F17 · A1 · A8 통과.
@@ -150,7 +162,10 @@
   2. 브라우저로 http://127.0.0.1:8040/blog/ · /blog/tags/yeast/ · /blog/tags/nope/.
 - **함께 풀 문제:** P1.
 
-## P13. ☰ 메뉴 접기가 jQuery 1.12 · bootstrap.js 3.3.7에 기댄다
+## P13. ☰ 메뉴 접기가 jQuery 1.12 · bootstrap.js 3.3.7에 기댄다 — **이번엔 뺌(2026-12-09)**
+
+> 사람이 이번 범위에서 뺐다. 아래 기록은 나중에 프런트를 따로 다룰 때를 위해 남긴다. 이번 올리기에서는 `templates/base.html` · `templates/includes/header.html` · `templates/tags/top_menu.html` · `static/js/`를 건드리지 않는다(`harness/CONTRACT.md` 「고치지 않을 파일」).
+
 
 - **근거:** gap 2절 「☰ 메뉴」. `templates/includes/header.html:8` (`data-toggle="collapse" data-target="#main-navigation"`) · `templates/base.html:42-43` (`jquery-1.12.4.min.js` · `bootstrap.min.js`) · `templates/tags/top_menu.html` (`data-toggle="dropdown"`) · `templates/includes/head.html:46-47` (html5shiv · respond). `notes/keep.md` 1절: **유지 필수(사람이 화면에서 확인함)**. 판 올리기만으로는 그대로이고, 프런트 JS를 바꾸면 깨진다(Bootstrap 5는 `data-bs-toggle` · 클래스 이름이 다르다).
 - **완료 상태:** 폭 768px 미만에서 ☰가 오른쪽 위에 나타나고 누르면 메뉴 6개가 펼쳐지고 다시 누르면 접힌다. 768px 이상에서는 ☰ 없이 가로 메뉴와 검색창이 보인다. 프런트 JS를 바꿨다면 지원되는 판이다.
@@ -174,6 +189,7 @@
 
 | gap.md 줄 | 이유 |
 |---|---|
+| P13 ☰ 메뉴 · 프런트 JS(gap 2절 「☰ 메뉴」) | 사람이 이번 범위에서 뺐다(2026-12-09). 판 올리기만으로는 깨지지 않고, JS를 바꿀 때만 깨질 위험이 생긴다. 프런트를 따로 다룰 때 다시 고른다 |
 | B12 배포 파일의 Python 판(`Dockerfile:1,33` · `runtime.txt` · `.travis.yml`) | 로컬에서 올리기를 막지 않고 체크리스트 기능과 무관하다(배포 때만 쓰인다) |
 | B13 운영 의존성(`requirements/production.txt` · `settings/production.py:51,54`) | 운영 설정에서만 읽힌다(`ELASTICSEARCH_ENDPOINT`가 있을 때). 로컬 개발 설정(`settings/dev.py`)의 올리기 · 기능과 무관하다 |
 | gap 2절 「모든 화면이 열린다」 | 별도 문제가 아니라 P2 · P5의 결과라 그쪽에 합쳤다 |
