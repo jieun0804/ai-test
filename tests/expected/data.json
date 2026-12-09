@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "fixed_now": "2026-12-07T10:00:00",
+    "python_wagtail_django": [
+      "3.10.22",
+      "2.16.3",
+      "4.0.10"
+    ],
+    "source": "2022 원본 출력"
+  },
+  "images_total_count": 37,
+  "pages_total_count": 30
+}

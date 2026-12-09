@@ -94,7 +94,7 @@
 - **근거:** B10 · gap 2절 「데이터가 그대로」. `bakerydemo/base/fixtures/bakerydemo.json`의 `wagtailsearch.query` 3건 · `wagtailsearch.querydailyhits` 3건. 모델이 옮겨지면(P6) `loaddata`가 실패한다 → `load_initial_data` 명령과 참고용 테스트(`TEST/seed.py`)가 데이터를 못 올려 **테스트 전부**가 실패한다.
   - 새로 찾은 것(gap.md에 없음): 같은 파일의 `wagtailcore.grouppagepermission` 6건이 `permission_type` 필드를 쓴다. 새 판에서 이 필드가 다른 모양으로 바뀌었다면 같은 이유로 `loaddata`가 실패한다(추측 — 5.1 전후). 관리 화면 권한 데이터라 유저 기능에는 쓰이지 않는다.
 - **사람이 정한 것:** fixture를 바꾼다(`notes/gap.md` 3절 D1).
-- **지금 상태:** 「아직 수정하지 마」 전에 `wagtailsearch.query` · `querydailyhits` 6건을 fixture에서 지운 변경이 **작업 트리에 있다(커밋 전)**: `git diff --stat` → `bakerydemo.json | 48 ----`. 페이지 31(Root 포함) · 그림 37은 그대로이고, 지금 판(2022)에서 `manage.py test TEST` → `Ran 35 tests … OK`. 사람이 이 변경을 **그대로 두기로 했다**(2026-12-09) — 기준점 커밋에 함께 들어간다. 되돌리려면 `git checkout -- bakerydemo/base/fixtures/bakerydemo.json`. `grouppagepermission`은 손대지 않았다.
+- **지금 상태:** 「아직 수정하지 마」 전에 `wagtailsearch.query` · `querydailyhits` 6건을 fixture에서 지운 변경이 **기준점 커밋 `6750b80`(태그 `baseline-1`)에 들어갔다**: `git diff --stat` → `bakerydemo.json | 48 ----`. 페이지 31(Root 포함) · 그림 37은 그대로이고, 지금 판(2022)에서 `manage.py test TEST` → `Ran 35 tests … OK`. 사람이 이 변경을 **그대로 두기로 했다**(2026-12-09) — 기준점 커밋에 함께 들어간다. 되돌리려면 `git checkout -- bakerydemo/base/fixtures/bakerydemo.json`. `grouppagepermission`은 손대지 않았다.
 - **완료 상태:** 새 판의 빈 DB에 `loaddata`(테스트 DB와 `load_initial_data`)가 오류 없이 되고, 페이지 30(Root 빼고) · 그림 37이 그대로다. 지금 판에서도 테스트가 통과한다.
 - **내가 해 볼 확인:**
   1. `git diff --stat` → fixture만, 지운 줄만 있다.
@@ -116,7 +116,7 @@
 - **근거:** gap 2절 「빵 · 매장 · 갤러리 · 소개 본문」 · 「데이터가 그대로」. `StreamField(...)`: `base/models.py:124,174,306,350` · `blog/models.py:70` · `breads/models.py:101` · `locations/models.py:142`, 블록 `base/blocks.py:3`. 새 판에서 StreamField 저장 방식(`use_json_field`)이 바뀌어 새 마이그레이션이 생긴다(추측). `migrate`가 작업본 DB(`bakerydemodb`)를 바꾼다.
 - **완료 상태:** 새 판에서 `makemigrations --check`가 바뀐 것 없음을 알리고, `migrate`한 작업본 DB에서 본문(빵 상세 설명 · 매장 설명 · 블로그 본문 · 소개 · 갤러리)이 원본처럼 보인다. 페이지 30 · 그림 37이 그대로다.
 - **내가 해 볼 확인:**
-  1. 작업본 DB를 먼저 복사해 둔다(`bakerydemodb` → `data/bakerydemodb.baseline-1` — 기준점 태그 `baseline-1`과 짝. `data/`는 git이 무시한다).
+  1. 작업본 DB를 먼저 복사해 둔다(`bakerydemodb` → `data/bakerydemodb.baseline-2` — 기준점 태그 `baseline-2`와 짝. `data/`는 git이 무시한다).
   2. `<새 Python> manage.py makemigrations --check --dry-run` → `No changes detected`.
   3. `<새 Python> manage.py migrate` 뒤 `<새 Python> manage.py runserver 8040` → `/breads/bagel/` · `/locations/akranes/` · `/blog/wild-yeast/` · `/about/` 본문이 원본과 같다.
   4. `<새 Python> manage.py test TEST` → F5~F10 · F12~F17 · A1 · A8 통과.

@@ -157,3 +157,4 @@
 | 영업 중 판정 조건 뒤집기(`opening_time__lte` → `__gte`) | `locations/models.py` `is_open` | F11 |
 | 그림 API 끄기 | `api.py` | A8 |
 | 빵 페이지 API에 필드 하나 더하기(`api_fields = [APIField('introduction')]`) | `breads/models.py` | A9 |
+| 블로그 정렬 뒤집기 — 원본 출력 파일과 견주기 | `blog/models.py` `get_context` | x1(`/blog/` · `/blog/tags/nope/` 화면이 원본과 다름) |

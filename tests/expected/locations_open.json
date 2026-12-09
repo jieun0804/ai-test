@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "fixed_now": "2026-12-07T10:00:00",
+    "python_wagtail_django": [
+      "3.10.22",
+      "2.16.3",
+      "4.0.10"
+    ],
+    "source": "2022 원본 출력"
+  },
+  "akranes": {
+    "mon-10:00": [
+      "This location is currently open"
+    ],
+    "mon-20:00": [
+      "Sorry, this location is currently closed"
+    ],
+    "sun-12:00": [
+      "Sorry, this location is currently closed"
+    ]
+  }
+}

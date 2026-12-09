@@ -35,7 +35,9 @@
 | `test_screens.py` | 유저 화면 F1 ~ F18 (홈 · 메뉴 · 빵 · 매장 · 블로그 · 갤러리 · 소개 · 404) |
 | `test_search.py` | 검색 F19 ~ F21 |
 | `test_contact.py` | 문의 폼 F22 ~ F24 |
-| `test_api.py` | 외부 연동 API A1 ~ A8 |
+| `test_api.py` | 외부 연동 API A1 ~ A9 |
+| `expected.py` | 화면 · API 출력 모으기 — 기대값을 뜰 때(`harness/dump_expected.py`)와 견줄 때가 같은 방법을 쓴다 |
+| `test_expected.py` | 지금 출력을 2022년 원본 출력 파일(`tests/expected/*.json`)과 글자 하나까지 견준다(x1 ~ x6) |
 
 ## 판을 올릴 때 알아 둘 것
 
