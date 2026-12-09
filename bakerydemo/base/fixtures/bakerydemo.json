@@ -1139,54 +1139,6 @@
   }
 },
 {
-  "model": "wagtailsearch.query",
-  "pk": 1,
-  "fields": {
-    "query_string": "chocolate"
-  }
-},
-{
-  "model": "wagtailsearch.query",
-  "pk": 2,
-  "fields": {
-    "query_string": "london"
-  }
-},
-{
-  "model": "wagtailsearch.query",
-  "pk": 3,
-  "fields": {
-    "query_string": "circus"
-  }
-},
-{
-  "model": "wagtailsearch.querydailyhits",
-  "pk": 1,
-  "fields": {
-    "query": 1,
-    "date": "2019-02-11",
-    "hits": 2
-  }
-},
-{
-  "model": "wagtailsearch.querydailyhits",
-  "pk": 2,
-  "fields": {
-    "query": 2,
-    "date": "2019-02-15",
-    "hits": 1
-  }
-},
-{
-  "model": "wagtailsearch.querydailyhits",
-  "pk": 3,
-  "fields": {
-    "query": 3,
-    "date": "2019-02-24",
-    "hits": 1
-  }
-},
-{
   "model": "wagtailcore.site",
   "pk": 2,
   "fields": {
